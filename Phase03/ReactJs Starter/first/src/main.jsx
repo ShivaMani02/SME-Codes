@@ -8,6 +8,7 @@ import UseStateExample from "./UseStateExample.jsx";
 import { Event } from "./Event.jsx";
 import { Conditionals } from "./Conditionals.jsx";
 import Form from "./Form.jsx";
+import FetchAPI from "./FetchAPI.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -20,6 +21,7 @@ createRoot(document.getElementById("root")).render(
       <UseStateExample />
       <Event />
       <Form />
+      <FetchAPI />
     </div>
     <Footer />
   </StrictMode>
