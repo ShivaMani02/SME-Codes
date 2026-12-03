@@ -1,6 +1,6 @@
 function Navbar() {
   return (
-    <nav>
+    <nav className="navbar">
       <h2>Shivansh Vasu - Class Demos</h2>
     </nav>
   );

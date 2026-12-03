@@ -6,12 +6,12 @@ function App({ title, desc, price = 0 }) {
   };
 
   return (
-    <main>
-      <h2>{title}</h2>
-      <p>{desc}</p>
-      <p>Price: ₹{price}</p>
+    <article className="card">
+      <h3>{title}</h3>
+      <p className="card-desc">{desc}</p>
+      <p className="card-price">Price: ₹{price}</p>
       <Desc onAction={handleClick} />
-    </main>
+    </article>
   );
 }
 

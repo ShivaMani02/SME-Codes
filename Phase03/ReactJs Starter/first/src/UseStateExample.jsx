@@ -1,10 +1,7 @@
 import { useState } from "react";
 
 function UseStateExample() {
-  // Example 1: Counter
   const [count, setCount] = useState(0);
-
-  // Example 2: Toggle visibility
   const [isVisible, setIsVisible] = useState(true);
 
   return (
@@ -13,19 +10,42 @@ function UseStateExample() {
 
       {/* Counter */}
       <div className="example-block">
-        <h3>Counter: {count}</h3>
-        <button onClick={() => setCount(count + 1)}>Increment</button>{" "}
-        <button onClick={() => setCount(count - 1)}>Decrement</button>{" "}
-        <button onClick={() => setCount(0)}>Reset</button>
+        <h3>
+          Counter: <span className="badge">{count}</span>
+        </h3>
+        <div className="btn-group">
+          <button type="button" onClick={() => setCount((prev) => prev + 1)}>
+            Increment
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setCount((prev) => prev - 1)}
+          >
+            Decrement
+          </button>
+          <button
+            type="button"
+            className="btn-outline"
+            onClick={() => setCount(0)}
+          >
+            Reset
+          </button>
+        </div>
       </div>
 
       {/* Toggle */}
       <div className="example-block">
         <h3>Toggle Visibility</h3>
-        <button onClick={() => setIsVisible(!isVisible)}>
+        <button
+          type="button"
+          onClick={() => setIsVisible((prev) => !prev)}
+        >
           {isVisible ? "Hide" : "Show"} Text
         </button>
-        {isVisible && <p>👋 Hello! I am visible right now.</p>}
+        {isVisible && (
+          <p className="status-text">👋 Hello! I am visible right now.</p>
+        )}
       </div>
     </section>
   );

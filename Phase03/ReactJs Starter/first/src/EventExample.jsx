@@ -1,21 +1,16 @@
-// Events Example - onClick, onChange, onSubmit
-
 import { useState } from "react";
 
 function EventExample() {
   const [name, setName] = useState("");
 
-  // onClick handler
   const handleClick = () => {
     alert(`Hello, ${name || "World"}!`);
   };
 
-  // onChange handler
   const handleChange = (e) => {
     setName(e.target.value);
   };
 
-  // onSubmit handler
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Form submitted with name:", name);
@@ -23,33 +18,33 @@ function EventExample() {
   };
 
   return (
-    <div style={{ padding: "1rem", border: "2px solid green", margin: "1rem" }}>
-      <h2>Events Example</h2>
+    <section className="example-section">
+      <h2>⚡ Events Example</h2>
 
-      {/* onChange */}
-      <form onSubmit={handleSubmit}>
-        <label>
-          Enter your name:{" "}
+      <form onSubmit={handleSubmit} className="form-container">
+        <div className="form-group">
+          <label htmlFor="event-name">Enter your name</label>
           <input
+            id="event-name"
             type="text"
             value={name}
             onChange={handleChange}
             placeholder="Type here..."
           />
-        </label>
-        <br /><br />
+        </div>
 
-        {/* onClick */}
-        <button type="button" onClick={handleClick}>
-          Say Hello (onClick)
-        </button>{" "}
-
-        {/* onSubmit */}
-        <button type="submit">Submit Form (onSubmit)</button>
+        <div className="btn-group">
+          <button type="button" className="btn-secondary" onClick={handleClick}>
+            Say Hello (onClick)
+          </button>
+          <button type="submit">Submit Form (onSubmit)</button>
+        </div>
       </form>
 
-      <p>You typed: <strong>{name}</strong></p>
-    </div>
+      <p className="status-text">
+        You typed: <strong>{name || "..."}</strong>
+      </p>
+    </section>
   );
 }
 

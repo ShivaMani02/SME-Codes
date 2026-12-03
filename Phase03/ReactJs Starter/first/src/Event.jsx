@@ -3,14 +3,12 @@ import { useState } from "react";
 export const Event = () => {
   const [text, setText] = useState("");
 
-  // onClick - see the event object in console
   function handleClick(event) {
     console.log("Event object:", event);
     console.log("Target element:", event.target);
     alert("Button clicked! Check console for event details.");
   }
 
-  // onChange - capture input value
   function handleChange(event) {
     setText(event.target.value);
   }
@@ -22,7 +20,9 @@ export const Event = () => {
       {/* onClick */}
       <div className="example-block">
         <h3>onClick Event</h3>
-        <button onClick={handleClick}>Click Me</button>
+        <button type="button" onClick={handleClick}>
+          Click Me
+        </button>
       </div>
 
       {/* onChange */}
@@ -30,10 +30,13 @@ export const Event = () => {
         <h3>onChange Event</h3>
         <input
           type="text"
+          value={text}
           placeholder="Type something..."
           onChange={handleChange}
         />
-        <p>You typed: <strong>{text}</strong></p>
+        <p className="status-text">
+          You typed: <strong>{text || "..."}</strong>
+        </p>
       </div>
     </section>
   );

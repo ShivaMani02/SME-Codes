@@ -13,16 +13,20 @@ import FetchAPI from "./FetchAPI.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Navbar />
-    <div className="container">
+    <main className="container">
       <Conditionals />
-      <App title="Iphone" desc="Phone Iphone 16" price="100000" />
-      <App title="Samsung" desc="Phone Samsung Ultra" price="105000" />
-      <App title="Oppo" desc="Phone Oppo Cam" />
+
+      <div className="card-grid">
+        <App title="Iphone" desc="Phone Iphone 16" price="100000" />
+        <App title="Samsung" desc="Phone Samsung Ultra" price="105000" />
+        <App title="Oppo" desc="Phone Oppo Cam" />
+      </div>
+
       <UseStateExample />
       <Event />
       <Form />
       <FetchAPI />
-    </div>
+    </main>
     <Footer />
   </StrictMode>
 );
