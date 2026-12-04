@@ -10,12 +10,18 @@ import { Event } from "./Event.jsx";
 import { Conditionals } from "./Conditionals.jsx";
 import Form from "./Form.jsx";
 import FetchAPI from "./FetchAPI.jsx";
+import ContextAPI, { UserContext } from "./ContextAPI.jsx";
 import PageNotFound from "./PageNotFound.jsx";
+
+const user = { name: "Shivansh", role: "Admin", amount: 1000 };
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <Navbar />
+    <UserContext.Provider value={user}>
+        <Navbar />
+    </UserContext.Provider>
+      
       <main className="container">
         <Routes>
           <Route path="/" element={<Conditionals />} />
@@ -27,10 +33,14 @@ createRoot(document.getElementById("root")).render(
             path="/app/:number"
             element={<App title="Iphone" desc="Phone Iphone 16" price="100000" />}
           />
+          <Route path="context" element={<ContextAPI />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <UserContext.Provider value={user}>
+          <Footer />
+      </UserContext.Provider>
+      
     </BrowserRouter>
   </StrictMode>
 );

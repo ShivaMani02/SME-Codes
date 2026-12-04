@@ -1,6 +1,9 @@
 import { NavLink } from "react-router";
+import { useContext } from "react";
+import { UserContext } from "./ContextAPI.jsx";
 
 function Navbar() {
+  const user = useContext(UserContext);
   return (
     <nav className="navbar">
       <div className="nav-brand">Shivansh Demo</div>
@@ -21,6 +24,12 @@ function Navbar() {
         </li>
         <li>
           <NavLink to="/fetch-api">Fetch API</NavLink>
+        </li>
+        <li>
+          <NavLink to="/context">Context API</NavLink>
+        </li>
+        <li>
+          {user.name}
         </li>
       </ul>
     </nav>
