@@ -1,9 +1,18 @@
 import { useState } from "react";
+import useFetch from "./useFetch.js";
 
 function UseStateExample() {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const data = useFetch("https://jsonplaceholder.typicode.com/posts");
+  console.log("Fetched Data:", data); // Log the fetched data to the console
 
+  const h3Style ={
+    color: "blue",
+    fontSize: "1.5rem",
+    marginBottom: "0.5rem",
+  }
+    
   return (
     <section className="example-section">
       <h2>🔢 useState Examples</h2>
@@ -36,7 +45,7 @@ function UseStateExample() {
 
       {/* Toggle */}
       <div className="example-block">
-        <h3>Toggle Visibility</h3>
+        <h3 style={h3Style}>Toggle Visibility</h3>
         <button
           type="button"
           onClick={() => setIsVisible((prev) => !prev)}
