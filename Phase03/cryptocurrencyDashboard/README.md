@@ -2,6 +2,8 @@
 
 Real-time cryptocurrency market dashboard built with **React 19**, **Vite**, **Chart.js**, and the **CoinGecko API**.
 
+LINK - https://crypto-tracker-tsv.netlify.app/
+
 ## Project Structure
 
 ```text

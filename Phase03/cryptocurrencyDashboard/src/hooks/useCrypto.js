@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { fetchCryptoData } from '../services/cryptoApi';
+// const useState = require('react').useState;
 
 /**
  * Loads top cryptocurrency market data for the active display currency.
