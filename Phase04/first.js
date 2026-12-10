@@ -11,19 +11,17 @@ console.log('Free Memory in GB:', (os.freemem() / (1024 * 1024 * 1024)).toFixed(
 console.log('Current Working Directory:', path.resolve('.'));
 
 const filePath = path.join(os.homedir(), 'example.txt');
-fs.writeFile(filePath, 'Hello, World, Shivansh!', (err) => {
-    if (err) {  
-        console.error('Error writing file:', err);
-    } else {
-        console.log('File written successfully at:', filePath);
-    }   
-});
 
-const readFilePath = path.join(os.homedir(), 'example.txt');
-fs.readFile(readFilePath, 'utf8', (err, data) => {
+fs.writeFile(filePath, 'Hello, World, Shivansh!', (err) => {
     if (err) {
-        console.error('Error reading file:', err);
-    } else {
-        console.log('File contents:', data);
+        return console.error('Error writing file:', err);
     }
+    console.log('File written successfully at:', filePath);
+
+    fs.readFile(filePath, 'utf8', (readErr, data) => {
+        if (readErr) {
+            return console.error('Error reading file:', readErr);
+        }
+        console.log('File contents:', data);
+    });
 });
