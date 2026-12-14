@@ -8,22 +8,35 @@ const getTasks = (req, res) => {
 };
 
 const addTask = (req, res) => {
-    const { title } = req.body;
-    if (!title) return res.status(400).json({ error: 'Task title is required' });
-    const tasks = readJson(TASKS_FILE);
-    const newTask = { id: Date.now(), title, done: false };
-    tasks.push(newTask);
-    writeJson(TASKS_FILE, tasks);
-    res.status(201).json(newTask);
+    try {
+        if (!req.body) {
+            return res.status(400).json({ error: 'Body is required' });
+        }
+        const { title } = req.body;
+        if (!title) return res.status(400).json({ error: 'Task title is required' });
+        const tasks = readJson(TASKS_FILE);
+        const newTask = { id: Date.now(), title, done: false };
+        tasks.push(newTask);
+        writeJson(TASKS_FILE, tasks);
+        res.status(201).json(newTask);
+    }
+    catch (err) {
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
 };
 
 const updateTask = (req, res) => {
-    const tasks = readJson(TASKS_FILE);
-    const index = tasks.findIndex((t) => t.id === Number(req.params.id));
-    if (index === -1) return res.status(404).json({ error: 'Task not found' });
-    tasks[index] = { ...tasks[index], ...req.body, id: tasks[index].id };
-    writeJson(TASKS_FILE, tasks);
-    res.json(tasks[index]);
+    try {
+        const tasks = readJson(TASKS_FILE);
+        const index = tasks.findIndex((t) => t.id === Number(req.params.id));
+        if (index === -1) return res.status(404).json({ error: 'Task not found' });
+        tasks[index] = { ...tasks[index], ...req.body, id: tasks[index].id };
+        writeJson(TASKS_FILE, tasks);
+        res.json(tasks[index]);
+    }
+    catch (err) {
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
 };
 
 const deleteTask = (req, res) => {

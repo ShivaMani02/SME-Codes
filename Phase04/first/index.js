@@ -2,6 +2,7 @@ const express = require('express');
 const logger = require('./middleware/logger');
 const usersRouter = require('./routes/users');
 const tasksRouter = require('./routes/tasks');
+const errorHandler = require('./middleware/errorHandler');
 const helmet = require('helmet');
 
 const app = express();
@@ -10,9 +11,9 @@ app.use(helmet());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(logger);
+app.use(errorHandler);
 
-app.get('/', (req, res) => {
+app.get('/', logger, (req, res) => {
     res.send('Hello, World & Shivansh!');
 });
 
