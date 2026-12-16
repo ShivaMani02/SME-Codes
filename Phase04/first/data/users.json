@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Shivansh",
+    "role": "SDE",
+    "email": "shivansh@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 2,
+    "name": "John Doe",
+    "role": "Frontend Developer",
+    "email": "john.doe@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 3,
+    "name": "Jane Smith",
+    "role": "Backend Developer",
+    "email": "jane.smith@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 4,
+    "name": "Aarav Patel",
+    "role": "Full Stack Developer",
+    "email": "aarav.patel@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 5,
+    "name": "Priya Sharma",
+    "role": "DevOps Engineer",
+    "email": "priya.sharma@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 6,
+    "name": "Alex Rivera",
+    "role": "UI/UX Designer",
+    "email": "alex.rivera@example.com",
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+  },
+  {
+    "id": 1797436811500,
+    "name": "Rohan",
+    "role": "Backend Intern",
+    "email": "rohan@example.com",
+    "password": "$2b$10$KLVRozWI5ulNzFvr6JBo3OMVSUSRy1LMzwqdxRdMOsQ4/MD3If8rq"
+  },
+  {
+    "id": 1797437265711,
+    "name": "Neha",
+    "role": "QA Engineer",
+    "email": "neha@example.com",
+    "password": "$2b$10$cR5qzM3X.NyAxiNrooyotOhxsIgKJ/fFrnGVqKqomLj/qK6DoZihO"
+  },
+  {
+    "id": 1797437274231,
+    "name": "Neha",
+    "role": "QA Engineer",
+    "email": "neha2@example.com",
+    "password": "$2b$10$dxIReQmtsT3Mecdv1m86mOj8GuELDfAOGGrAMdgfgjCKJpd6v.aDm"
+  },
+  {
+    "id": 1797437295587,
+    "name": "Neha",
+    "role": "QA Engineer",
+    "email": "neha2@example.com",
+    "password": "$2b$10$rIOHAoc6/42NmqC3VyUx7evSzQrMj8jlJClkehJvGTr.AJ0tAoALK"
+  }
+]

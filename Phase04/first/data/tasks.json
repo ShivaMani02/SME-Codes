@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Learn Express routing",
+    "done": true,
+    "priority": "high",
+    "assignedTo": "Shivansh"
+  },
+  {
+    "id": 2,
+    "title": "Test REST APIs with Postman",
+    "done": true,
+    "priority": "medium",
+    "assignedTo": "John Doe"
+  },
+  {
+    "id": 3,
+    "title": "Add logger and auth middleware",
+    "done": true,
+    "priority": "high",
+    "assignedTo": "Jane Smith"
+  },
+  {
+    "id": 4,
+    "title": "Hash passwords with bcrypt",
+    "done": true,
+    "priority": "high",
+    "assignedTo": "Aarav Patel"
+  },
+  {
+    "id": 5,
+    "title": "Practice CRUD operations",
+    "done": false,
+    "priority": "low",
+    "assignedTo": "Priya Sharma"
+  },
+  {
+    "id": 1797437419877,
+    "title": "Learn Bcrypt & Token Auth",
+    "done": false,
+    "priority": "high",
+    "assignedTo": "Shivansh"
+  },
+  {
+    "id": 1797437427070,
+    "title": "Learn Bcrypt & Token Auth 222222",
+    "done": false,
+    "priority": "high",
+    "assignedTo": "Shivansh"
+  },
+  {
+    "id": 1797437438458,
+    "title": "Learn Bcrypt & Token Auth 222222",
+    "done": false,
+    "priority": "low",
+    "assignedTo": "Shivansh"
+  }
+]

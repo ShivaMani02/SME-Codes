@@ -1,44 +1,68 @@
+const bcrypt = require('bcrypt');
 const path = require('path');
 const { readJson, writeJson } = require('../utils/fileHelper');
+const { sanitizeUser } = require('../middleware/authMiddleware');
 
-const USERS_FILE = path.join(__dirname, '..', 'data.json');
+const USERS_FILE = path.join(__dirname, '..', 'data', 'users.json');
 
 const findUserIndex = (users, name) =>
-    users.findIndex((u) => u.name.toLowerCase() === name.toLowerCase());
+    users.findIndex((u) => u?.name?.toLowerCase() === name.toLowerCase());
 
 const getUsers = (req, res) => {
-    res.json(readJson(USERS_FILE));
+    res.json(readJson(USERS_FILE).map(sanitizeUser));
 };
 
 const getUserByName = (req, res) => {
     const users = readJson(USERS_FILE);
     const index = findUserIndex(users, req.params.name);
     if (index === -1) return res.status(404).json({ error: 'User not found' });
-    res.json(users[index]);
+    res.json(sanitizeUser(users[index]));
 };
 
 const getUsernames = (req, res) => {
     res.json(readJson(USERS_FILE).map((user) => user.name));
 };
 
-const addUser = (req, res) => {
-    const newUser = req.body;
-    if (!newUser || !Object.keys(newUser).length) {
-        return res.status(400).json({ error: 'User data is required' });
+const addUser = async (req, res, next) => {
+    try {
+        const body = req.body;
+        if (!body || !body.name) {
+            return res.status(400).json({ error: 'User name and data are required' });
+        }
+
+        const users = readJson(USERS_FILE);
+        const password = body.password
+            ? await bcrypt.hash(body.password, 10)
+            : await bcrypt.hash(process.env.PASSWORD || 'abc123', 10);
+        console.log('[BCRYPT] New user hashed password:', password);
+
+        const newUser = { id: Date.now(), ...body, password };
+        users.push(newUser);
+        writeJson(USERS_FILE, users);
+        res.status(201).json(sanitizeUser(newUser));
+    } catch (err) {
+        next(err);
     }
-    const users = readJson(USERS_FILE);
-    users.push(newUser);
-    writeJson(USERS_FILE, users);
-    res.status(201).json(newUser);
 };
 
-const updateUser = (req, res) => {
-    const users = readJson(USERS_FILE);
-    const index = findUserIndex(users, req.params.name);
-    if (index === -1) return res.status(404).json({ error: 'User not found' });
-    users[index] = { ...users[index], ...req.body };
-    writeJson(USERS_FILE, users);
-    res.json(users[index]);
+const updateUser = async (req, res, next) => {
+    try {
+        const users = readJson(USERS_FILE);
+        const index = findUserIndex(users, req.params.name);
+        if (index === -1) return res.status(404).json({ error: 'User not found' });
+
+        const updates = { ...req.body };
+        if (updates.password) {
+            updates.password = await bcrypt.hash(updates.password, 10);
+            console.log('[BCRYPT] Updated user hashed password:', updates.password);
+        }
+
+        users[index] = { ...users[index], ...updates, id: users[index].id };
+        writeJson(USERS_FILE, users);
+        res.json(sanitizeUser(users[index]));
+    } catch (err) {
+        next(err);
+    }
 };
 
 const deleteUser = (req, res) => {
@@ -47,7 +71,7 @@ const deleteUser = (req, res) => {
     if (index === -1) return res.status(404).json({ error: 'User not found' });
     const [removed] = users.splice(index, 1);
     writeJson(USERS_FILE, users);
-    res.json({ deleted: removed });
+    res.json({ deleted: sanitizeUser(removed) });
 };
 
 module.exports = {
