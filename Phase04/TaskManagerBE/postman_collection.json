@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "phase04-first-express-auth-collection",
-    "name": "Phase04 Express API + Bcrypt Auth",
-    "description": "Organized Express REST API with bcrypt password hashing, HMAC token auth middleware, Users CRUD, and Tasks CRUD.",
+    "name": "Phase04 Express API + Bcrypt & JWT Auth",
+    "description": "Organized Express REST API with bcrypt password hashing, JWT Bearer auth middleware, Multer + Cloudinary PDF resume upload, Users CRUD, and Tasks CRUD.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -166,6 +166,33 @@
               "raw": "{{baseUrl}}/users",
               "host": ["{{baseUrl}}"],
               "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Upload User Resume (Protected PDF)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/Shivansh/resume",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "Shivansh", "resume"]
             }
           }
         },

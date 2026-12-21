@@ -1,7 +1,9 @@
 const bcrypt = require('bcrypt');
+const fs = require('fs/promises');
 const path = require('path');
 const { readJson, writeJson } = require('../utils/fileHelper');
 const { sanitizeUser } = require('../middleware/authMiddleware');
+const { uploadResumeToCloudinary } = require('../middleware/uploadMiddleware');
 
 const USERS_FILE = path.join(__dirname, '..', 'data', 'users.json');
 
@@ -74,6 +76,38 @@ const deleteUser = (req, res) => {
     res.json({ deleted: sanitizeUser(removed) });
 };
 
+const uploadResume = async (req, res, next) => {
+    if (!req.file) {
+        return res.status(400).json({ error: 'Please upload a resume PDF file' });
+    }
+    try {
+        const users = readJson(USERS_FILE);
+        const index = findUserIndex(users, req.params.name);
+        if (index === -1) return res.status(404).json({ error: 'User not found' });
+
+        const result = await uploadResumeToCloudinary(req.file.path);
+        console.log('[CLOUDINARY] Resume uploaded:', result);
+        users[index].resume = {
+            fileName: req.file.originalname,
+            url: result.secure_url,
+            publicId: result.public_id,
+            mimeType: req.file.mimetype,
+            size: req.file.size,
+            uploadedAt: new Date().toISOString(),
+        };
+        writeJson(USERS_FILE, users);
+        res.status(200).json({
+            message: 'Resume uploaded successfully',
+            resume: users[index].resume,
+            user: sanitizeUser(users[index]),
+        });
+    } catch (err) {
+        next(err);
+    } finally {
+        await fs.unlink(req.file.path).catch(() => {});
+    }
+};
+
 module.exports = {
     getUsers,
     getUserByName,
@@ -81,4 +115,5 @@ module.exports = {
     addUser,
     updateUser,
     deleteUser,
+    uploadResume,
 };

@@ -4,7 +4,15 @@
     "name": "Shivansh",
     "role": "SDE",
     "email": "shivansh@example.com",
-    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK"
+    "password": "$2b$10$mQnIaLXrm3qRzOgngxOkMebcwJ0jQwn0..8aAGksnPQqjY3kspmqK",
+    "resume": {
+      "fileName": "Class_39_API_Security_Testing_Documentation_SKILL_MADE_EASY_16x9.pdf",
+      "url": "https://res.cloudinary.com/cleyynnz/image/upload/v1797870527/resumes/mqe8fq31y4xltzw1bfbg.pdf",
+      "publicId": "resumes/mqe8fq31y4xltzw1bfbg",
+      "mimeType": "application/pdf",
+      "size": 252245,
+      "uploadedAt": "2026-12-21T16:28:47.337Z"
+    }
   },
   {
     "id": 2,
@@ -46,7 +54,15 @@
     "name": "Rohan",
     "role": "Backend Intern",
     "email": "rohan@example.com",
-    "password": "$2b$10$KLVRozWI5ulNzFvr6JBo3OMVSUSRy1LMzwqdxRdMOsQ4/MD3If8rq"
+    "password": "$2b$10$KLVRozWI5ulNzFvr6JBo3OMVSUSRy1LMzwqdxRdMOsQ4/MD3If8rq",
+    "resume": {
+      "fileName": "Class_38_File_Uploads_Backend_Architecture_SKILL_MADE_EASY_16x9.pdf",
+      "url": "https://res.cloudinary.com/cleyynnz/image/upload/v1797869964/resumes/ukndujgkj8gozxkbyegl.pdf",
+      "publicId": "resumes/ukndujgkj8gozxkbyegl",
+      "mimeType": "application/pdf",
+      "size": 275161,
+      "uploadedAt": "2026-12-21T16:19:24.120Z"
+    }
   },
   {
     "id": 1797437265711,
