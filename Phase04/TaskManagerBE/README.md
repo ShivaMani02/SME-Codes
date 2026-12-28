@@ -85,3 +85,6 @@ Server runs on `http://localhost:3000`.
 | `POST` | `/tasks` | Bearer | Create a task |
 | `PUT` | `/tasks/:id` | Bearer | Update a task |
 | `DELETE` | `/tasks/:id` | Bearer | Delete a task |
+
+
+Live URL - https://kaleidoscopic-bavarois-521121.netlify.app/
