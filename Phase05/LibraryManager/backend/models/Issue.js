@@ -19,7 +19,7 @@ const issueSchema = new mongoose.Schema(
     },
     returnDate: {
       type: Date,
-      default: Date.now + 14 * 24 * 60 * 60 * 1000, // Default return date is 14 days from issue
+      default: null,
     },
     status: {
       type: String,
