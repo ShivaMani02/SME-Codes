@@ -1,0 +1,17 @@
+{
+  "name": "library-manager",
+  "version": "1.0.0",
+  "description": "Full-stack Library Management System built with React (Vite + Bootstrap + Axios), Express 5, Mongoose 9, and MongoDB",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "start": "concurrently \"npm --prefix backend run start\" \"npm --prefix frontend run dev\"",
+    "seed": "npm --prefix backend run seed",
+    "start:backend": "npm --prefix backend run start",
+    "start:frontend": "npm --prefix frontend run dev"
+  },
+  "dependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
